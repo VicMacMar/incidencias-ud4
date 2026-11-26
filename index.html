@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulario para registrar incidencias del centro.">
+  <meta name="theme-color" content="#102a43">
+  <title>Registro de incidencias | Soporte del centro</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/formulario.js" defer></script>
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="cabecera-contenido">
+      <a class="marca" href="index.html" aria-label="Soporte del centro, inicio">
+        <span class="marca-icono" aria-hidden="true">+</span>
+        <span class="marca-texto"><strong>Soporte del centro</strong><small>Servicio de incidencias</small></span>
+      </a>
+      <span class="etiqueta-cabecera">2.º DAW · DIW</span>
+    </div>
+  </header>
+  <main id="contenido" class="contenedor">
+    <section class="introduccion" aria-labelledby="titulo-principal">
+      <p class="sobretitulo">ASISTENCIA TÉCNICA</p>
+      <h1 id="titulo-principal">Registro de incidencias</h1>
+      <p class="texto-intro">Utiliza este formulario para comunicar cualquier avería o problema detectado en las instalaciones del centro.</p>
+      <div class="aviso"><span class="aviso-icono" aria-hidden="true">i</span><p>Los campos marcados con <strong>*</strong> son obligatorios. Describe el problema con el mayor detalle posible para facilitar su resolución.</p></div>
+    </section>
+    <section class="panel-formulario" aria-labelledby="titulo-formulario">
+      <div class="panel-cabecera"><div><p class="paso">NUEVA SOLICITUD</p><h2 id="titulo-formulario">Datos de la incidencia</h2></div><span class="estado-formulario"><span aria-hidden="true"></span> Formulario activo</span></div>
+      <form id="form-incidencia">
+        <div class="rejilla-campos">
+          <div class="campo campo-completo"><label for="nombre">Nombre y apellidos <span class="obligatorio" aria-hidden="true">*</span></label><input type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Ej. Alex García López" required></div>
+          <div class="campo campo-completo"><label for="email">Correo electrónico <span class="obligatorio" aria-hidden="true">*</span></label><input type="email" id="email" name="email" autocomplete="email" placeholder="nombre@centro.es" required></div>
+          <div class="campo campo-completo"><label for="ubicacion">Ubicación (aula o espacio) <span class="obligatorio" aria-hidden="true">*</span></label><select id="ubicacion" name="ubicacion" required>
+            <option value="">Elige un aula o espacio…</option><option value="aula-214">Aula 2.14</option><option value="informatica">Aula de informática</option><option value="biblioteca">Biblioteca</option><option value="secretaria">Secretaría</option><option value="sala-profesores">Sala de profesores</option><option value="pasillo">Pasillos y zonas comunes</option><option value="otro">Otro espacio</option>
+          </select></div>
+          <fieldset class="campo campo-completo grupo-opciones"><legend>Tipo de incidencia <span class="obligatorio" aria-hidden="true">*</span></legend><div class="opciones opciones-tipo">
+            <label class="opcion" for="tipo-hardware"><input type="radio" id="tipo-hardware" name="tipo" value="hardware" required><span class="opcion-contenido">▣ Hardware</span></label>
+            <label class="opcion" for="tipo-software"><input type="radio" id="tipo-software" name="tipo" value="software"><span class="opcion-contenido">⌘ Software</span></label>
+            <label class="opcion" for="tipo-red"><input type="radio" id="tipo-red" name="tipo" value="red"><span class="opcion-contenido">⌁ Red</span></label>
+            <label class="opcion" for="tipo-mobiliario"><input type="radio" id="tipo-mobiliario" name="tipo" value="mobiliario"><span class="opcion-contenido">▤ Mobiliario</span></label>
+            <label class="opcion" for="tipo-otro"><input type="radio" id="tipo-otro" name="tipo" value="otro"><span class="opcion-contenido">＋ Otro</span></label>
+          </div></fieldset>
+          <div class="campo campo-completo"><label for="inventario">N.º de inventario del equipo <span class="opcional">(opcional)</span></label><input type="text" id="inventario" name="inventario" placeholder="Ej. EQ-0248"><small class="ayuda">Si la incidencia afecta a un equipo, indica su número de inventario.</small></div>
+          <fieldset class="campo campo-completo grupo-opciones"><legend>Prioridad <span class="obligatorio" aria-hidden="true">*</span></legend><div class="opciones opciones-prioridad">
+            <label class="opcion prioridad-baja" for="prio-baja"><input type="radio" id="prio-baja" name="prioridad" value="baja" required><span class="opcion-contenido"><i></i>Baja</span></label>
+            <label class="opcion prioridad-media" for="prio-media"><input type="radio" id="prio-media" name="prioridad" value="media"><span class="opcion-contenido"><i></i>Media</span></label>
+            <label class="opcion prioridad-alta" for="prio-alta"><input type="radio" id="prio-alta" name="prioridad" value="alta"><span class="opcion-contenido"><i></i>Alta</span></label>
+          </div></fieldset>
+          <div class="campo campo-completo"><label for="fecha">Fecha en que se detectó <span class="obligatorio" aria-hidden="true">*</span></label><input type="date" id="fecha" name="fecha" required></div>
+          <div class="campo campo-completo"><label for="descripcion">Descripción de la incidencia <span class="obligatorio" aria-hidden="true">*</span></label><textarea id="descripcion" name="descripcion" rows="5" minlength="20" required placeholder="Explica qué ocurre, cuándo sucede y si aparece algún mensaje de error…"></textarea><small class="ayuda">Incluye los detalles que puedan ayudar a identificar el problema. Mínimo 20 caracteres.</small></div>
+        </div>
+        <div class="pie-formulario"><p class="nota-privacidad">◆ En esta práctica utiliza siempre datos inventados.</p><div class="acciones"><button class="boton boton-secundario" type="reset">Limpiar</button><button class="boton boton-principal" type="submit">Enviar incidencia <span aria-hidden="true">→</span></button></div></div>
+      </form>
+    </section>
+    <p class="pie-pagina">Servicio de soporte técnico · Registro de incidencias del centro</p>
+  </main>
+</body>
+</html>
