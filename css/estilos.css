@@ -181,7 +181,7 @@ h1 {
 
 .panel-cabecera .paso {
   margin-bottom: .25rem;
-  font-size: .65rem;
+  font-size: .75rem;
 }
 
 .panel-cabecera h2 {
@@ -562,7 +562,7 @@ textarea:focus {
 
 @media (max-width: 380px) {
   .etiqueta-cabecera {
-    font-size: .68rem;
+    font-size: .75rem;
   }
 
   .opciones-tipo .opcion:last-child {
@@ -578,7 +578,7 @@ textarea:focus {
   *,
   *::before,
   *::after {
-    scroll-behavior: auto !important ;
+    scroll-behavior: auto !important;
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
